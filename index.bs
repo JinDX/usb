@@ -663,17 +663,17 @@ MUST run the following steps:
 1. [=Request permission to use=] the following descriptor,
     <pre highlight="js">
       {
-        name: "usb"
-        filters: <var>options</var>.<a idl for="USBDeviceRequestOptions">filters</a>
+        name: "usb",
+        filters: <var>options</var>.<a idl for="USBDeviceRequestOptions">filters</a>,
         exclusionFilters: <var>options</var>.<a idl for="USBDeviceRequestOptions">exclusionFilters</a>
       }
     </pre>
     Let |permissionResult| be the resulting {{Promise}}.
-1. [=Upon fulfillment=] of |permissionResult| with |result| run the
-    following steps:
-    1. If |result|.{{USBPermissionResult/devices}} is empty,
-        throw a "{{NotFoundError}}" {{DOMException}} and abort these steps.
-    1. Return |result|.{{USBPermissionResult/devices}}[0].
+1. Return the result of [=promise/reacting=] to |permissionResult|:
+    * If |permissionResult| was fulfilled with |result|, then:
+        1. If |result|.{{USBPermissionResult/devices}} is empty,
+            throw a "{{NotFoundError}}" {{DOMException}}.
+        1. Return |result|.{{USBPermissionResult/devices}}[0].
 
 </div>
 
